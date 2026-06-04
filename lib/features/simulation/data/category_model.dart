@@ -2,6 +2,8 @@ import 'option_model.dart';
 
 enum BudgetBucket { savings, commitments, spending }
 
+const Object _unchangedSelection = Object();
+
 class BudgetCategory {
   final String id;
   final String title;
@@ -31,14 +33,16 @@ class BudgetCategory {
     String? title,
     BudgetBucket? bucket,
     List<BudgetOption>? options,
-    String? selectedOptionId,
+    Object? selectedOptionId = _unchangedSelection,
   }) {
     return BudgetCategory(
       id: id ?? this.id,
       title: title ?? this.title,
       bucket: bucket ?? this.bucket,
       options: options ?? this.options,
-      selectedOptionId: selectedOptionId,
+      selectedOptionId: selectedOptionId == _unchangedSelection
+          ? this.selectedOptionId
+          : selectedOptionId as String?,
     );
   }
 }

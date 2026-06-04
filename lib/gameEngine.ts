@@ -1,11 +1,12 @@
 ﻿import type { Bucket, Option, StepId } from "./types";
 import { optionById } from "../data/markYourMoneyDataset";
+import gameRules from "../shared/gameRules.json";
 
-export const HEALTH_INSURANCE_ID = "insurans-kesihatan-dan-perubatan";
+export const HEALTH_INSURANCE_ID = gameRules.healthInsuranceOptionId;
 
 export const ROUND_TOTALS: Record<"round1" | "round2", number> = {
-  round1: 30,
-  round2: 20
+  round1: gameRules.roundTotals.round1,
+  round2: gameRules.roundTotals.round2
 };
 
 export const STEP_ORDER: StepId[] = [
@@ -42,7 +43,9 @@ export const hasHealthInsurance = (ids: string[]): boolean =>
 
 export const getBonus1Total = (ids: string[]) => {
   const insured = hasHealthInsurance(ids);
-  const total = insured ? ROUND_TOTALS.round2 : ROUND_TOTALS.round2 - 1;
+  const total = insured
+    ? ROUND_TOTALS.round2
+    : ROUND_TOTALS.round2 - gameRules.insurancePenaltyUnits;
 
   return {
     total,
@@ -54,7 +57,7 @@ export const getBonus1Total = (ids: string[]) => {
 };
 
 export const getBonus2Total = (bonus1Ids: string[]) =>
-  getBonus1Total(bonus1Ids).total + 2;
+  getBonus1Total(bonus1Ids).total + gameRules.bonusIncomeUnits;
 
 export const getStepTotal = (
   step: StepId,

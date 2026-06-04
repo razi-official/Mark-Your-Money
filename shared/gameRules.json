@@ -1,0 +1,14 @@
+{
+  "roundTotals": {
+    "round1": 30,
+    "round2": 20
+  },
+  "bucketLimits": {
+    "savings": 6,
+    "commitments": 9,
+    "spending": 15
+  },
+  "insurancePenaltyUnits": 1,
+  "bonusIncomeUnits": 2,
+  "healthInsuranceOptionId": "insurans-kesihatan-dan-perubatan"
+}

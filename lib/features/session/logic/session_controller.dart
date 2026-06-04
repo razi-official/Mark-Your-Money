@@ -25,6 +25,7 @@ class SessionController {
 
   void addParticipant(Participant participant) {
     if (_session.isEnded) return;
+    if (_session.participants.any((p) => p.id == participant.id)) return;
 
     final updatedParticipants = [..._session.participants, participant];
 

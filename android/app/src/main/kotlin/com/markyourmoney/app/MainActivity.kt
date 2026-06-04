@@ -1,4 +1,4 @@
-package com.example.mark_your_money
+package com.markyourmoney.app
 
 import io.flutter.embedding.android.FlutterActivity
 

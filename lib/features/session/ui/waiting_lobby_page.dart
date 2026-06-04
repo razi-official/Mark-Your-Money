@@ -65,7 +65,7 @@ class WaitingLobbyPage extends StatelessWidget {
                   ? const Center(child: Text('No participants yet.'))
                   : ListView.separated(
                       itemCount: session.participants.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      separatorBuilder: (_, _) => const SizedBox(height: 8),
                       itemBuilder: (context, index) {
                         final participant = session.participants[index];
                         final isCreator = participant.id == session.creator.id;

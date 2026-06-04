@@ -1,11 +1,11 @@
 {
-    "name": "mark_your_money",
-    "short_name": "mark_your_money",
+    "name": "Mark Your Money",
+    "short_name": "Mark Money",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "A financial literacy budgeting game.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

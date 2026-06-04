@@ -1,8 +1,9 @@
 ﻿"use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGameStore } from "../../lib/gameStore";
+import { getHostedClientSession } from "../../lib/hostedSessionClient";
 import {
   diffSelections,
   getBonus1Total,
@@ -20,6 +21,9 @@ export default function SummaryPage() {
   const router = useRouter();
   const selections = useGameStore((state) => state.selections);
   const resetGame = useGameStore((state) => state.resetGame);
+  const [hostedSubmitStatus, setHostedSubmitStatus] = useState<
+    "idle" | "sent" | "error"
+  >("idle");
 
   const round1Ids = selections.round1 ?? [];
   const round2Ids = selections.round2 ?? [];
@@ -61,6 +65,53 @@ export default function SummaryPage() {
     ],
     []
   );
+
+  useEffect(() => {
+    const clientSession = getHostedClientSession();
+    if (!clientSession || clientSession.role !== "participant" || !hasData) {
+      return;
+    }
+
+    let isMounted = true;
+
+    const submitSummary = async () => {
+      const response = await fetch(
+        `/api/sessions/${clientSession.code}/summary`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            participantId: clientSession.participantId,
+            participantName: clientSession.participantName,
+            selections,
+            totals: {
+              round1: round1Used,
+              round2: round2Used,
+              bonus1: bonus1Used,
+              bonus2: bonus2Used
+            },
+            submittedAt: Date.now()
+          })
+        }
+      );
+
+      if (!isMounted) return;
+      setHostedSubmitStatus(response.ok ? "sent" : "error");
+    };
+
+    submitSummary();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [
+    bonus1Used,
+    bonus2Used,
+    hasData,
+    round1Used,
+    round2Used,
+    selections
+  ]);
 
   return (
     <div className="px-5 pb-16 pt-8 md:px-10">
@@ -300,6 +351,16 @@ export default function SummaryPage() {
           </section>
 
           <div className="flex flex-wrap gap-3">
+            {hostedSubmitStatus === "sent" && (
+              <span className="rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
+                Submitted to host
+              </span>
+            )}
+            {hostedSubmitStatus === "error" && (
+              <span className="rounded-full bg-red-100 px-4 py-2 text-sm font-semibold text-red-800">
+                Host submission failed
+              </span>
+            )}
             <button
               className="button-secondary px-5 py-2 rounded-full text-sm"
               onClick={() => router.push("/")}

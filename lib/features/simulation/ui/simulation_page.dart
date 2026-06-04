@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../app.dart'; // InheritedSessionScope
+import '../../../app.dart';
 import '../../comparison/data/summary_model.dart';
 
 import '../logic/simulation_controller.dart';
@@ -135,19 +135,15 @@ class _SimulationPageState extends State<SimulationPage> {
 
       if (!_summarySaved) {
         scope.addSummary(
-        ParticipantSummary(
-          participantId: participantId,
-          participantName: participantName,
+          ParticipantSummary(
+            participantId: participantId,
+            participantName: participantName,
             totalUnits: budget.totalUnits,
-            savingsUnits: budget.unitsUsedForBucket(
-              BudgetBucket.savings,
-            ),
+            savingsUnits: budget.unitsUsedForBucket(BudgetBucket.savings),
             commitmentsUnits: budget.unitsUsedForBucket(
               BudgetBucket.commitments,
             ),
-            spendingUnits: budget.unitsUsedForBucket(
-              BudgetBucket.spending,
-            ),
+            spendingUnits: budget.unitsUsedForBucket(BudgetBucket.spending),
             housingChoice: housingChoice,
             transportChoice: transportChoice,
             hasInsurance: hasInsurance,
@@ -216,7 +212,7 @@ class _SimulationPageState extends State<SimulationPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          '${_roundTitle(_controller.currentRound)} · ${_bucketTitle(bucket)}',
+          '${_roundTitle(_controller.currentRound)} - ${_bucketTitle(bucket)}',
         ),
         centerTitle: true,
         automaticallyImplyLeading: false,
@@ -230,10 +226,7 @@ class _SimulationPageState extends State<SimulationPage> {
                 'Step ${_controller.currentPageIndex + 1} of 3: '
                 '${_bucketTitle(bucket)}',
           ),
-          _buildBudgetStatus(
-            budget: _controller.budget,
-            bucket: bucket,
-          ),
+          _buildBudgetStatus(budget: _controller.budget, bucket: bucket),
 
           Expanded(
             child: PageView(
@@ -303,8 +296,9 @@ class _SimulationPageState extends State<SimulationPage> {
       _controller.budget,
       bucket,
     );
-    final isTotalValid =
-        ValidationService.isTotalBudgetValid(_controller.budget);
+    final isTotalValid = ValidationService.isTotalBudgetValid(
+      _controller.budget,
+    );
 
     if (!_controller.isLastPage) return isBucketValid;
     return isBucketValid && isTotalValid;
@@ -412,8 +406,7 @@ class _SimulationPageState extends State<SimulationPage> {
   Widget _statusChip({required String label, required bool isWarning}) {
     return Chip(
       label: Text(label),
-      backgroundColor:
-          isWarning ? Colors.red.shade100 : Colors.green.shade100,
+      backgroundColor: isWarning ? Colors.red.shade100 : Colors.green.shade100,
     );
   }
 
